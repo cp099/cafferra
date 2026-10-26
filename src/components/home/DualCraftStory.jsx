@@ -1,143 +1,101 @@
-import React, { useState } from 'react';
-import { Coffee, Utensils, Sparkles, GlassWater, ArrowRight, Check } from 'lucide-react';
-import Badge from '../ui/Badge';
+import React from 'react';
+import { Coffee, Utensils, Sparkles, GlassWater } from 'lucide-react';
 
-export default function DualCraftStory({ lang = 'en' }) {
-  const [activeCategory, setActiveCategory] = useState('all');
-
-  const menuItems = [
+export default function DualCraftStory() {
+  const menuCategories = [
     {
-      category: 'coffee',
-      name: 'Degree Filter Kaapi',
-      kannada: 'ದಕ್ಷಿಣ ಭಾರತೀಯ ಡಿಗ್ರಿ ಫಿಲ್ಟರ್ ಕಾಫಿ',
-      description: 'Slow-dripped Chikmagalur plantation peaberry blend served piping hot in heirloom brass dabarah.',
-      badge: 'Heritage Classic',
-      badgeColor: 'teal',
-      type: 'Indian',
+      title: 'Indian Classics',
+      kannada: 'ಭಾರತೀಯ ತಿನಿಸುಗಳು',
+      description: 'Filter coffee, traditional tea, golden crispy dosa, idli, vada, pongal, and familiar comforts.',
+      icon: Coffee,
+      badge: 'Heritage Recipes',
+      badgeStyle: 'bg-cafferra-gold text-cafferra-teal-dark border border-cafferra-gold-dark/40',
+      items: ['South Indian Filter Kaapi', 'Ghee Roast & Crispy Dosa', 'Steamed Idli & Medu Vada', 'Khara Pongal & Special Chutneys'],
     },
     {
-      category: 'coffee',
-      name: 'Velvety Double Cappuccino',
-      kannada: 'ಕ್ಯಾಪುಚಿನೊ ಸ್ಪೆಷಲ್',
-      description: 'Double shot medium roast espresso with micro-foam steamed milk and artisanal crema art.',
-      badge: 'Specialty Espresso',
-      badgeColor: 'gold',
-      type: 'Western',
+      title: 'Coffeehouse Favourites',
+      kannada: 'ಸ್ಪೆಷಾಲಿಟಿ ಕಾಫಿ',
+      description: 'Masterfully pulled espresso, velvety cappuccino, silky latte, americano, and slow-steeped cold coffee.',
+      icon: Sparkles,
+      badge: 'Modern Barista Craft',
+      badgeStyle: 'bg-cafferra-teal text-white border border-cafferra-teal-deep',
+      items: ['Signature Cappuccino', 'Velvety Cafe Latte', 'Iced Spanish Latte', 'Single-Origin Americano'],
     },
     {
-      category: 'comforts',
-      name: 'Ghee Roast Masala Dosa',
-      kannada: 'ತುಪ್ಪದ ಮಸಾಲೆ ದೋಸೆ',
-      description: 'Golden fermented batter crisped with pure aromatic ghee, spiced potato bhaji, coconut and tomato chutney.',
-      badge: 'House Heirloom',
-      badgeColor: 'teal',
-      type: 'Indian',
+      title: 'Global Cafe Bites',
+      kannada: 'ಪಾಶ್ಚಾತ್ಯ ತಿನಿಸುಗಳು',
+      description: 'Gourmet toasted sandwiches, tossed artisan pasta, café burgers, and contemporary Western-style comfort food.',
+      icon: Utensils,
+      badge: 'Contemporary Kitchen',
+      badgeStyle: 'bg-cafferra-teal-dark text-cafferra-gold border border-cafferra-gold/40',
+      items: ['Creamy Pesto & Arabbiata Pasta', 'Artisan Grilled Sourdough Panini', 'Crispy Gourmet Burgers', 'Garlic Herb Toast'],
     },
     {
-      category: 'kitchen',
-      name: 'Artisan Grilled Sourdough Panini',
-      kannada: 'ಗ್ರಿಲ್ಡ್ ಪಾನಿನಿ ಸ್ಯಾಂಡ್‌ವಿಚ್',
-      description: 'Wild yeast sourdough, fresh mozzarella, sun-dried tomatoes, basil pesto, and charred bell peppers.',
-      badge: 'Artisan Kitchen',
-      badgeColor: 'gold',
-      type: 'Western',
-    },
-    {
-      category: 'comforts',
-      name: 'Steamed Idli & Medu Vada Platter',
-      kannada: 'ಇಡ್ಲಿ ಮತ್ತು ಗರಿಗರಿ ವಡೆ',
-      description: 'Pillow-soft steamed rice cakes paired with golden spiced lentil fritters, sambar, and fresh coconut chutney.',
-      badge: 'Traditional Comfort',
-      badgeColor: 'teal',
-      type: 'Indian',
-    },
-    {
-      category: 'kitchen',
-      name: 'Tossed Truffle Herb Pasta',
-      kannada: 'ಕ್ರೀಮಿ ಹರ್ಬ್ ಪಾಸ್ತಾ',
-      description: 'Al dente penne folded in a velvety parmesan cream reduction with crushed garlic and fresh garden herbs.',
-      badge: 'Contemporary Gourmet',
-      badgeColor: 'gold',
-      type: 'Western',
-    },
-    {
-      category: 'coolers',
-      name: 'Hibiscus Spiced Cold Brew',
-      kannada: 'ತಂಪು ಕೋಲ್ಡ್ ಬ್ರೂ',
-      description: '18-hour cold steeped single-origin coffee infused with tart hibiscus petals and botanical citrus.',
-      badge: 'Signature Refreshment',
-      badgeColor: 'gold',
-      type: 'Western',
-    },
-    {
-      category: 'coolers',
-      name: 'Authentic Masala Buttermilk',
-      kannada: 'ಮಜ್ಜಿಗೆ ಮತ್ತು ಸಾಂಪ್ರದಾಯಿಕ ಪಾನೀಯ',
-      description: 'Chilled hand-churned yogurt seasoned with roasted cumin, fresh ginger, green chillies, and curry leaves.',
-      badge: 'Cooling Classic',
-      badgeColor: 'teal',
-      type: 'Indian',
+      title: 'Coolers & Refreshers',
+      kannada: 'ತಂಪು ಪಾನೀಯಗಳು',
+      description: 'Artisanal iced teas, botanical coolers, chilled beverages, and vibrant thirst-quenchers for every mood.',
+      icon: GlassWater,
+      badge: 'All-Day Sips',
+      badgeStyle: 'bg-cafferra-teal-light text-white border border-cafferra-teal-deep',
+      items: ['Hibiscus Berry Iced Tea', 'Mint Lime Cold Brew', 'Tropical Passion Cooler', 'Creamy Kaapi Frappé'],
     },
   ];
 
-  const filteredItems = activeCategory === 'all'
-    ? menuItems
-    : menuItems.filter(item => item.category === activeCategory);
-
   return (
-    <section id="concept" className="py-24 bg-cafferra-cream border-b border-cafferra-teal-dark/15 relative overflow-hidden">
+    <section id="concept" className="py-24 bg-cafferra-cream border-b-2 border-cafferra-teal-dark/15 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         
-        {/* Header Block */}
+        {/* Section Header */}
         <div className="max-w-3xl mb-16 space-y-4">
-          <Badge variant="teal">
-            {lang === 'kn' ? 'ಎರಡು ಆಹಾರ ಸಂಸ್ಕೃತಿಗಳು' : 'The Indo-Western Concept'}
-          </Badge>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cafferra-teal-dark text-white border border-cafferra-teal-deep shadow-sm">
+            <span className="w-2 h-2 rounded-full bg-cafferra-gold" />
+            <span className="text-xs font-bold uppercase tracking-wider text-cafferra-gold">
+              The Indo-Western Concept
+            </span>
+          </div>
+
+          {/* Note: Plain ASCII 'E' in 'Cafe' to prevent Akira Expanded glyph-fallback glitch */}
           <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-cafferra-teal-dark tracking-tight uppercase leading-tight">
-            {lang === 'kn' ? 'ಒಂದೇ ಕೆಫೆ. ಎರಡು ಆಹಾರ ಸಂಸ್ಕೃತಿಗಳು.' : 'One Café. Two Food Cultures.'}
+            One Cafe.<br className="hidden sm:inline" /> Two Food Cultures.
           </h2>
-          <p className="text-base sm:text-lg text-cafferra-teal-dark/80 font-normal leading-relaxed text-balance">
-            {lang === 'kn'
-              ? 'CAFFERRAಗೆ ಸುಸ್ವಾಗತ. ಸಾಂಪ್ರದಾಯಿಕ ದಕ್ಷಿಣ ಭಾರತೀಯ ಫಿಲ್ಟರ್ ಕಾಫಿ ಮತ್ತು ದೋಸೆಯನ್ನು ಪ್ರೀತಿಸುವ ಹಿರಿಯರು, ಮತ್ತು ಆಧುನಿಕ ಕ್ಯಾಪುಚಿನೊ ಹಾಗೂ ಪಾಸ್ತಾವನ್ನು ಇಷ್ಟಪಡುವ ಯುವಕರು — ಎಲ್ಲರೂ ಒಂದೇ ಮೇಜಿನ ಬಳಿ ಕುಳಿತು ತಮ್ಮಿಷ್ಟದ ಆಹಾರವನ್ನು ಆನಂದಿಸಬಹುದಾದ ವಿಶೇಷ ತಾಣ.'
-              : 'Welcome to CAFFERRA. An Indo-Western café designed so that younger coffee enthusiasts craving espresso, cappuccino, and pasta, and traditional coffee lovers craving hot filter kaapi and crisp ghee dosa, feel equally celebrated under one roof.'}
+          <p className="text-base sm:text-lg text-cafferra-teal-dark font-medium leading-relaxed text-balance">
+            Welcome to CAFFERRA, where the comfort of Indian favourites meets the creativity of modern Western café culture. A space created so youngsters who love cappuccino and pasta, and traditional coffee lovers craving hot filter kaapi and crispy dosa, feel equally at home.
           </p>
         </div>
 
-        {/* Asymmetrical 2-Column Broadside Ledger */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 mb-20">
+        {/* 2-Column Split: Indian Roots vs Global Flavours - High Contrast White Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 mb-20">
           
-          {/* Column 1: South Indian Roots */}
-          <div className="bg-cafferra-cream-card rounded-3xl p-8 sm:p-10 border border-cafferra-teal-dark/15 shadow-cafferra-soft flex flex-col justify-between group hover:border-cafferra-teal/40 transition-colors">
+          {/* Card 1: Indian Roots */}
+          <div className="bg-white rounded-3xl p-8 sm:p-10 border-2 border-cafferra-teal-dark/20 shadow-xl flex flex-col justify-between group hover:border-cafferra-teal transition-all duration-300">
             <div className="space-y-6">
               <div className="flex items-center justify-between">
-                <span className="text-xs uppercase tracking-widest text-cafferra-teal font-bold font-display">
-                  {lang === 'kn' ? 'ಭಾಗ 01' : 'Pillar 01'}
+                <span className="text-xs uppercase tracking-widest text-cafferra-teal font-extrabold font-display">
+                  Two Food Cultures · 01
                 </span>
-                <span className="text-xs font-bold px-3 py-1 rounded-full bg-cafferra-teal/10 text-cafferra-teal-dark border border-cafferra-teal/20">
-                  {lang === 'kn' ? 'ಭಾರತೀಯ ಬೇರುಗಳು' : 'Indian Roots'}
+                <span className="text-xs font-bold px-3.5 py-1 rounded-full bg-cafferra-teal text-white shadow-sm">
+                  Indian Roots
                 </span>
               </div>
 
               <div className="space-y-2">
                 <h3 className="font-display text-2xl sm:text-3xl font-bold text-cafferra-teal-dark uppercase tracking-tight">
-                  {lang === 'kn' ? 'ಸಾಂಪ್ರದಾಯಿಕ ದಕ್ಷಿಣ ಭಾರತೀಯ ಸವಿ' : 'Authentic South Indian Comforts'}
+                  Authentic South Indian Comforts
                 </h3>
-                <p className="text-sm font-semibold text-cafferra-teal font-kannada">
+                <p className="text-sm font-bold text-cafferra-teal font-kannada">
                   ಕಾಫಿ ಮತ್ತು ಸಾಂಪ್ರದಾಯಿಕ ಉಪಹಾರ
                 </p>
               </div>
 
-              <p className="text-sm sm:text-base text-cafferra-teal-dark/80 leading-relaxed">
-                {lang === 'kn'
-                  ? 'ಚಿಕ್ಕಮಗಳೂರಿನ ತೋಟಗಳಿಂದ ಆಯ್ದ ಕಾಫಿ ಬೀಜಗಳಿಂದ ತಯಾರಿಸಿದ ಘಮಘಮಿಸುವ ಡಿಗ್ರಿ ಫಿಲ್ಟರ್ ಕಾಫಿ, ಪರಿಮಳಯುಕ್ತ ತುಪ್ಪದ ಗರಿಗರಿ ದೋಸೆ, ಮಲ್ಲಿಗೆಯಂತಹ ಮೃದು ಇಡ್ಲಿ ಮತ್ತು ಗರಿಗರಿ ವಡೆ. ಕುಟುಂಬದ ಪರಂಪರೆಯ ರುಚಿ.'
-                  : 'From the comforting aroma of freshly brewed South Indian filter kaapi in traditional dabarah sets to the irresistible crunch of golden dosas, soft steamed idlis, and crispy vadas. Authentic recipes perfected over generations.'}
+              <p className="text-sm sm:text-base text-cafferra-teal-dark/90 leading-relaxed font-medium">
+                From the comforting aroma of freshly brewed South Indian filter kaapi in traditional dabarah sets to the irresistible crunch of golden dosas, soft steamed idlis, and crispy vadas. Authentic flavours crafted with heirloom recipes.
               </p>
 
               <div className="flex flex-wrap gap-2 pt-2">
                 {['Degree Filter Kaapi', 'Ghee Roast Dosa', 'Steamed Idli & Vada', 'Authentic Sambar & Chutneys'].map((tag) => (
                   <span
                     key={tag}
-                    className="px-3 py-1 rounded-full text-xs font-semibold bg-cafferra-cream-warm text-cafferra-teal-dark border border-cafferra-teal-dark/10"
+                    className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-cafferra-cream-warm text-cafferra-teal-dark border border-cafferra-teal-dark/20 shadow-sm"
                   >
                     {tag}
                   </span>
@@ -145,56 +103,54 @@ export default function DualCraftStory({ lang = 'en' }) {
               </div>
             </div>
 
-            <div className="mt-8 rounded-2xl overflow-hidden aspect-[16/10] bg-cafferra-teal-dark/5 relative">
+            <div className="mt-8 rounded-2xl overflow-hidden aspect-[16/10] bg-cafferra-teal-dark/5 relative border-2 border-cafferra-teal-dark/15 shadow-md">
               <img
                 src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=800&q=80"
                 alt="Golden crispy South Indian dosa"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 width="800"
                 height="500"
               />
               <div className="absolute top-4 left-4">
-                <span className="px-3 py-1 rounded-full bg-cafferra-cream/90 backdrop-blur-md text-[11px] font-bold text-cafferra-teal-dark border border-cafferra-teal/20">
-                  {lang === 'kn' ? 'ಪಾರಂಪರಿಕ ರುಚಿ' : 'Heirloom Perfection'}
+                <span className="px-3.5 py-1.5 rounded-full bg-cafferra-teal-dark/95 backdrop-blur-md text-xs font-bold text-cafferra-gold border border-cafferra-gold/40 shadow-lg font-kannada">
+                  ಪಾರಂಪರಿಕ ರುಚಿ · Heirloom Perfection
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Column 2: Western Cafe Culture */}
-          <div className="bg-cafferra-cream-card rounded-3xl p-8 sm:p-10 border border-cafferra-teal-dark/15 shadow-cafferra-soft flex flex-col justify-between group hover:border-cafferra-gold/60 transition-colors">
+          {/* Card 2: Western Cafe Culture */}
+          <div className="bg-white rounded-3xl p-8 sm:p-10 border-2 border-cafferra-teal-dark/20 shadow-xl flex flex-col justify-between group hover:border-cafferra-teal transition-all duration-300">
             <div className="space-y-6">
               <div className="flex items-center justify-between">
-                <span className="text-xs uppercase tracking-widest text-cafferra-gold-dark font-bold font-display">
-                  {lang === 'kn' ? 'ಭಾಗ 02' : 'Pillar 02'}
+                <span className="text-xs uppercase tracking-widest text-cafferra-teal font-extrabold font-display">
+                  Two Food Cultures · 02
                 </span>
-                <span className="text-xs font-bold px-3 py-1 rounded-full bg-cafferra-gold/25 text-cafferra-teal-dark border border-cafferra-gold/40">
-                  {lang === 'kn' ? 'ಜಾಗತಿಕ ಕೆಫೆ ಸಂಸ್ಕೃತಿ' : 'Global Café Culture'}
+                <span className="text-xs font-bold px-3.5 py-1 rounded-full bg-cafferra-teal-dark text-cafferra-gold border border-cafferra-gold/30 shadow-sm">
+                  Global Cafe Culture
                 </span>
               </div>
 
               <div className="space-y-2">
                 <h3 className="font-display text-2xl sm:text-3xl font-bold text-cafferra-teal-dark uppercase tracking-tight">
-                  {lang === 'kn' ? 'ಆಧುನಿಕ ಬರಿಸ್ತಾ ಮತ್ತು ಪಾಶ್ಚಾತ್ಯ ಖಾದ್ಯ' : 'Contemporary Barista & Kitchen'}
+                  Contemporary Barista &amp; Kitchen
                 </h3>
-                <p className="text-sm font-semibold text-cafferra-gold-dark font-kannada">
+                <p className="text-sm font-bold text-cafferra-teal font-kannada">
                   ಸ್ಪೆಷಾಲಿಟಿ ಕಾಫಿ ಮತ್ತು ರುಚಿಕರ ಪಾಸ್ತಾ
                 </p>
               </div>
 
-              <p className="text-sm sm:text-base text-cafferra-teal-dark/80 leading-relaxed">
-                {lang === 'kn'
-                  ? 'ಮಾಸ್ಟರ್ ಬರಿಸ್ತಾ ಕೈಚಳಕದ ಎಸ್‌ಪ್ರೆಸ್ಸೊ, ಸಿಲ್ಕಿ ಕ್ಯಾಪುಚಿನೊ, ಗರಿಗರಿಯಾಗಿ ಸುಟ್ಟ ಸೋರ್‌ಡೊ ಪಾನಿನಿಗಳು, ಮತ್ತು ತಾಜಾ ಗಿಡಮೂಲಿಕೆಗಳ ಪರಿಮಳಯುಕ್ತ ಪಾಸ್ತಾ. ಆಧುನಿಕ ಕೆಫೆ ಸಂಸ್ಕೃತಿಯ ಸವಿಯಾದ ಅನುಭವ.'
-                  : 'Masterfully pulled espresso, silky flat whites, artisanal pastas, pressed sourdough paninis, and slow-steeped botanical cold brews. A vibrant, modern food program tailored for today’s urban palate.'}
+              <p className="text-sm sm:text-base text-cafferra-teal-dark/90 leading-relaxed font-medium">
+                Masterfully pulled espresso, silky flat whites, artisanal pastas, pressed sourdough paninis, and slow-steeped botanical cold brews. A vibrant, modern food program tailored for today’s urban palate.
               </p>
 
               <div className="flex flex-wrap gap-2 pt-2">
                 {['Signature Cappuccino', 'Al Dente Pesto Pasta', 'Grilled Sourdough Panini', 'Artisanal Cold Brew'].map((tag) => (
                   <span
                     key={tag}
-                    className="px-3 py-1 rounded-full text-xs font-semibold bg-cafferra-gold-soft text-cafferra-teal-dark border border-cafferra-gold/30"
+                    className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-cafferra-cream-warm text-cafferra-teal-dark border border-cafferra-teal-dark/20 shadow-sm"
                   >
                     {tag}
                   </span>
@@ -202,19 +158,19 @@ export default function DualCraftStory({ lang = 'en' }) {
               </div>
             </div>
 
-            <div className="mt-8 rounded-2xl overflow-hidden aspect-[16/10] bg-cafferra-teal-dark/5 relative">
+            <div className="mt-8 rounded-2xl overflow-hidden aspect-[16/10] bg-cafferra-teal-dark/5 relative border-2 border-cafferra-teal-dark/15 shadow-md">
               <img
                 src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80"
                 alt="Contemporary cafe cappuccino and artisan plate"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 width="800"
                 height="500"
               />
               <div className="absolute top-4 left-4">
-                <span className="px-3 py-1 rounded-full bg-cafferra-cream/90 backdrop-blur-md text-[11px] font-bold text-cafferra-teal-dark border border-cafferra-gold/40">
-                  {lang === 'kn' ? 'ಆಧುನಿಕ ಬರಿಸ್ತಾ ಕ್ರಾಫ್ಟ್' : 'Modern Barista Craft'}
+                <span className="px-3.5 py-1.5 rounded-full bg-cafferra-teal-dark/95 backdrop-blur-md text-xs font-bold text-cafferra-gold border border-cafferra-gold/40 shadow-lg font-kannada">
+                  ಆಧುನಿಕ ಬರಿಸ್ತಾ ಕ್ರಾಫ್ಟ್ · Modern Craft
                 </span>
               </div>
             </div>
@@ -222,83 +178,103 @@ export default function DualCraftStory({ lang = 'en' }) {
 
         </div>
 
-        {/* SECTION: MENU PREVIEW LEDGER */}
-        <div id="menu" className="pt-12 scroll-mt-24">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 pb-6 border-b border-cafferra-teal-dark/15">
-            <div>
-              <Badge variant="teal" className="mb-3">
-                {lang === 'kn' ? 'ಮೆನು ರುಚಿ' : 'Curated Menu'}
-              </Badge>
-              <h3 className="font-display text-2xl sm:text-4xl font-extrabold text-cafferra-teal-dark uppercase tracking-tight">
-                {lang === 'kn' ? 'ಆಯ್ದ ಮೆನು ಖಾದ್ಯಗಳು' : 'The Café Ledger Preview'}
-              </h3>
-              <p className="text-sm text-cafferra-teal-dark/70 mt-1">
-                {lang === 'kn' ? 'ಉಭಯ ಸಂಸ್ಕೃತಿಗಳ ಅತ್ಯುತ್ತಮ ರುಚಿಗಳು' : 'Dual-culture culinary craft prepared fresh daily'}
-              </p>
-            </div>
-
-            {/* Category Filter Chips with Emil Kowalski tactile scale */}
-            <div className="flex flex-wrap gap-2">
-              {[
-                { id: 'all', label: lang === 'kn' ? 'ಎಲ್ಲವೂ' : 'All Offerings' },
-                { id: 'coffee', label: lang === 'kn' ? 'ಕಾಫಿ & ಎಸ್‌ಪ್ರೆಸ್ಸೊ' : 'Kaapi & Espresso' },
-                { id: 'comforts', label: lang === 'kn' ? 'ದೋಸೆ & ಉಪಹಾರ' : 'Indian Comforts' },
-                { id: 'kitchen', label: lang === 'kn' ? 'ಪಾಸ್ತಾ & ಸ್ಯಾಂಡ್‌ವಿಚ್' : 'Artisan Kitchen' },
-                { id: 'coolers', label: lang === 'kn' ? 'ತಂಪು ಪಾನೀಯಗಳು' : 'Coolers' },
-              ].map(cat => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setActiveCategory(cat.id)}
-                  className={`tactile-btn px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-colors ${
-                    activeCategory === cat.id
-                      ? 'bg-cafferra-teal text-white shadow-cafferra-soft'
-                      : 'bg-cafferra-cream-card text-cafferra-teal-dark border border-cafferra-teal-dark/15 hover:border-cafferra-teal'
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              ))}
-            </div>
+        {/* Menu Categories Grid Anchor - Four Curated Categories */}
+        <div id="menu" className="pt-4 mb-20 scroll-mt-24">
+          <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
+            <span className="text-xs font-bold tracking-widest uppercase text-cafferra-teal">
+              From Filter Coffee To Cappuccino
+            </span>
+            <h3 className="font-display text-2xl sm:text-4xl font-extrabold text-cafferra-teal-dark uppercase tracking-tight">
+              A Menu For Every Generation
+            </h3>
+            <p className="text-sm sm:text-base text-cafferra-teal-dark/90 font-medium">
+              Four thoughtfully curated categories bringing together familiar comfort and contemporary discovery.
+            </p>
           </div>
 
-          {/* Menu Items Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {filteredItems.map((item) => (
-              <div 
-                key={item.name}
-                className="p-6 rounded-2xl bg-cafferra-cream-card border border-cafferra-teal-dark/15 hover:border-cafferra-teal/40 transition-colors shadow-sm flex flex-col justify-between"
-              >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cafferra-cream-warm text-cafferra-teal-dark border border-cafferra-teal-dark/10">
-                      {item.type === 'Indian' ? '🇮🇳 Indian Craft' : '☕ Western Craft'}
-                    </span>
-                    <span className="text-xs font-bold uppercase tracking-wider text-cafferra-teal">
-                      {item.badge}
-                    </span>
-                  </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {menuCategories.map((cat) => {
+              const IconComponent = cat.icon;
+              return (
+                <div
+                  key={cat.title}
+                  className="p-6 rounded-3xl bg-white border-2 border-cafferra-teal-dark/20 hover:border-cafferra-teal shadow-lg hover:shadow-xl flex flex-col justify-between transition-all duration-300 group"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div className="w-12 h-12 rounded-2xl bg-cafferra-teal-dark text-cafferra-gold flex items-center justify-center border-2 border-cafferra-teal-deep shadow-sm group-hover:bg-cafferra-teal group-hover:text-white transition-colors">
+                        <IconComponent className="w-6 h-6" />
+                      </div>
+                      <span className={`text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm ${cat.badgeStyle}`}>
+                        {cat.badge}
+                      </span>
+                    </div>
 
-                  <h4 className="font-display text-lg font-bold text-cafferra-teal-dark uppercase tracking-tight pt-1">
-                    {item.name}
-                  </h4>
-                  <p className="text-xs font-semibold text-cafferra-teal font-kannada">
-                    {item.kannada}
-                  </p>
-                  <p className="text-xs sm:text-sm text-cafferra-teal-dark/80 leading-relaxed pt-1">
-                    {item.description}
-                  </p>
+                    <div>
+                      <h4 className="font-display text-lg font-bold text-cafferra-teal-dark uppercase tracking-tight">
+                        {cat.title}
+                      </h4>
+                      <p className="text-xs font-bold text-cafferra-teal font-kannada mt-0.5">
+                        {cat.kannada}
+                      </p>
+                    </div>
+
+                    <p className="text-xs text-cafferra-teal-dark/85 leading-relaxed font-medium">
+                      {cat.description}
+                    </p>
+
+                    <div className="space-y-2 pt-3 border-t-2 border-cafferra-teal-dark/10">
+                      {cat.items.map((item) => (
+                        <div key={item} className="flex items-center gap-2 text-xs text-cafferra-teal-dark font-semibold">
+                          <span className="w-2 h-2 rounded-full bg-cafferra-teal flex-shrink-0" />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           <div className="mt-8 text-center">
-            <span className="text-xs font-semibold uppercase tracking-widest text-cafferra-teal-dark/60">
-              {lang === 'kn' 
-                ? 'ಪೂರ್ಣ ಮೆನು ಆರಂಭಿಕ ಸಮಾರಂಭದಲ್ಲಿ ಬಿಡುಗಡೆಯಾಗಲಿದೆ' 
-                : 'Full menu ledger revealing at the grand launch in Bengaluru'}
+            <span className="text-xs font-extrabold uppercase tracking-widest text-cafferra-teal-dark/80 bg-white px-4 py-2 rounded-full border border-cafferra-teal-dark/20 shadow-sm">
+              Full menu ledger revealing at the grand launch in Bengaluru · ಸಂಪೂರ್ಣ ಮೆನು ಶೀಘ್ರದಲ್ಲೇ
             </span>
+          </div>
+        </div>
+
+        {/* The Client Brand Promise Banner - Anchored Solid Midnight Forest Teal */}
+        <div className="mt-12 p-8 sm:p-12 rounded-3xl bg-cafferra-teal-dark text-cafferra-cream relative overflow-hidden shadow-2xl border-2 border-cafferra-teal-deep">
+          <div className="relative z-10 max-w-2xl space-y-4">
+            <p className="text-xs font-extrabold tracking-widest uppercase text-cafferra-gold">
+              One Cafe · Every Generation
+            </p>
+            <h4 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white leading-tight">
+              Two Food Cultures. One Welcoming Space.
+            </h4>
+            <p className="text-sm sm:text-base text-cafferra-cream/90 leading-relaxed font-normal">
+              Whether you are catching up with friends over cappuccino and pasta, taking a quick coffee break, enjoying a family outing with hot filter coffee and crispy dosa, or simply craving comfort food—CAFFERRA brings traditions and new tastes together where good conversations come naturally.
+            </p>
+            <div className="pt-2 text-xs font-bold uppercase tracking-wider text-cafferra-gold font-display">
+              CAFFERRA. Your kind of coffee. Your kind of food. Your kind of place.
+            </div>
+          </div>
+          
+          {/* Pristine cream hand logo watermark emblem */}
+          <div 
+            aria-hidden="true" 
+            className="absolute -right-8 -bottom-10 opacity-25 pointer-events-none w-64 h-64"
+          >
+            <img 
+              src="/brand/logo-icon-cream.png" 
+              alt="" 
+              className="w-full h-full object-contain" 
+              loading="eager"
+              decoding="async"
+              width="256"
+              height="256"
+            />
           </div>
         </div>
 

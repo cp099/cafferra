@@ -20,7 +20,7 @@ export default {
           'gold-soft': '#FFFBEA',
           cream: '#F1F6DE',
           'cream-warm': '#E5ECD0',
-          'cream-card': '#FAFBF4',
+          'cream-card': '#FFFFFF', // Pure white for crisp contrast against cream background
           'cream-surface': '#F5F8E8',
           taupe: '#36666B',
           'taupe-light': '#5A868B',
@@ -39,11 +39,11 @@ export default {
         kannada: ['"Noto Sans Kannada"', '"Kannada Sangam MN"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        'cafferra-soft': '0 6px 24px -4px rgba(0, 71, 78, 0.08), 0 2px 6px -1px rgba(0, 71, 78, 0.04)',
-        'cafferra-card': '0 12px 32px -4px rgba(0, 71, 78, 0.10), 0 4px 12px -2px rgba(0, 71, 78, 0.05)',
-        'cafferra-hover': '0 20px 40px -4px rgba(0, 71, 78, 0.14), 0 8px 16px -2px rgba(0, 71, 78, 0.06)',
-        'cafferra-glow': '0 0 24px rgba(255, 223, 93, 0.35)',
-        'cafferra-teal-glow': '0 0 24px rgba(2, 110, 129, 0.25)',
+        'cafferra-soft': '0 4px 20px -2px rgba(0, 71, 78, 0.12), 0 2px 6px -1px rgba(0, 71, 78, 0.08)',
+        'cafferra-card': '0 10px 30px -4px rgba(0, 71, 78, 0.15), 0 4px 10px -2px rgba(0, 71, 78, 0.08)',
+        'cafferra-hover': '0 20px 40px -4px rgba(0, 71, 78, 0.20), 0 8px 16px -2px rgba(0, 71, 78, 0.10)',
+        'cafferra-glow': '0 0 24px rgba(255, 223, 93, 0.40)',
+        'cafferra-teal-glow': '0 0 24px rgba(2, 110, 129, 0.30)',
       },
       borderRadius: {
         '2xl': '1.25rem',

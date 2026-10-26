@@ -11,32 +11,13 @@ import AmbientBackground from './components/ui/AmbientBackground';
 import { logEvent } from './services/analytics';
 
 export default function App() {
-  const [lang, setLang] = useState(() => {
-    try {
-      return localStorage.getItem('cafferra_lang') || 'en';
-    } catch {
-      return 'en';
-    }
-  });
-
   const [legalModalOpen, setLegalModalOpen] = useState(false);
   const [legalActiveTab, setLegalActiveTab] = useState('privacy');
   const [showCookieBanner, setShowCookieBanner] = useState(false);
 
   useEffect(() => {
-    logEvent('page_view', { title: 'CAFFERRA — Indian Roots. Global Flavours.', lang });
-  }, [lang]);
-
-  const toggleLanguage = () => {
-    const nextLang = lang === 'en' ? 'kn' : 'en';
-    setLang(nextLang);
-    try {
-      localStorage.setItem('cafferra_lang', nextLang);
-    } catch {
-      // ignore
-    }
-    logEvent('language_toggle', { to: nextLang });
-  };
+    logEvent('page_view', { title: 'CAFFERRA — Indian Roots. Global Flavours.' });
+  }, []);
 
   const openPrivacyModal = () => {
     setLegalActiveTab('privacy');
@@ -62,15 +43,14 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-cafferra-cream selection:bg-cafferra-gold selection:text-cafferra-teal-deep font-sans text-cafferra-teal-dark relative overflow-x-hidden">
       <AmbientBackground />
-      <Navbar lang={lang} onToggleLang={toggleLanguage} />
+      <Navbar />
       <main className="flex-1 relative z-10">
-        <Hero lang={lang} />
-        <WaitlistSection lang={lang} />
-        <DualCraftStory lang={lang} />
-        <CafeExperience lang={lang} />
+        <Hero />
+        <WaitlistSection />
+        <DualCraftStory />
+        <CafeExperience />
       </main>
       <Footer 
-        lang={lang}
         onOpenPrivacy={openPrivacyModal}
         onOpenTerms={openTermsModal}
         onOpenCookies={openCookiePreferences}

@@ -13,6 +13,21 @@
 :root {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  
+  /* Brand V2 Master Color Tokens */
+  --cafferra-teal: #026E81;
+  --cafferra-teal-light: #038CA4;
+  --cafferra-teal-soft: #E6F3F5;
+  --cafferra-teal-dark: #00474E;
+  --cafferra-teal-deep: #003338;
+  --cafferra-gold: #FFDF5D;
+  --cafferra-gold-dark: #8C7200;
+  --cafferra-gold-deep: #665300;
+  --cafferra-gold-soft: #FFFBEA;
+  --cafferra-cream: #F1F6DE;
+  --cafferra-cream-warm: #E5ECD0;
+  --cafferra-cream-card: #FFFFFF; /* Pure crisp white for cards so they pop vividly against cream! */
+  --cafferra-taupe: #36666B;
 }
 
 @layer base {
@@ -32,6 +47,40 @@
     color: #00474E;
   }
 }
+
+/* Explicit Bulletproof Utilities — ensures 100% color presence across all environments */
+.bg-cafferra-teal { background-color: #026E81 !important; }
+.bg-cafferra-teal-light { background-color: #038CA4 !important; }
+.bg-cafferra-teal-soft { background-color: #E6F3F5 !important; }
+.bg-cafferra-teal-dark { background-color: #00474E !important; }
+.bg-cafferra-teal-deep { background-color: #003338 !important; }
+.bg-cafferra-gold { background-color: #FFDF5D !important; }
+.bg-cafferra-gold-soft { background-color: #FFFBEA !important; }
+.bg-cafferra-cream { background-color: #F1F6DE !important; }
+.bg-cafferra-cream-warm { background-color: #E5ECD0 !important; }
+.bg-cafferra-cream-card { background-color: #FFFFFF !important; }
+
+/* Backwards compatibility aliases */
+.bg-cafferra-forest { background-color: #00474E !important; }
+.bg-cafferra-forest-dark { background-color: #003338 !important; }
+.bg-cafferra-forest-deep { background-color: #002529 !important; }
+.bg-cafferra-sage { background-color: #026E81 !important; }
+
+.text-cafferra-teal { color: #026E81 !important; }
+.text-cafferra-teal-light { color: #038CA4 !important; }
+.text-cafferra-teal-dark { color: #00474E !important; }
+.text-cafferra-teal-deep { color: #003338 !important; }
+.text-cafferra-gold { color: #FFDF5D !important; }
+.text-cafferra-gold-dark { color: #8C7200 !important; }
+.text-cafferra-cream { color: #F1F6DE !important; }
+.text-cafferra-taupe { color: #36666B !important; }
+.text-cafferra-forest { color: #00474E !important; }
+
+.border-cafferra-teal { border-color: #026E81 !important; }
+.border-cafferra-teal-dark { border-color: #00474E !important; }
+.border-cafferra-teal-deep { border-color: #003338 !important; }
+.border-cafferra-gold { border-color: #FFDF5D !important; }
+.border-cafferra-forest { border-color: #00474E !important; }
 
 @layer utilities {
   .text-balance {
@@ -63,7 +112,7 @@
 }
 
 .bg-grain {
-  background-image: radial-gradient(rgba(0, 71, 78, 0.05) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(0, 71, 78, 0.06) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
