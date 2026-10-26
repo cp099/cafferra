@@ -6,9 +6,21 @@ export default function AmbientBackground() {
       aria-hidden="true" 
       className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none"
     >
-      <div className="absolute -top-32 -left-20 w-[42rem] h-[42rem] rounded-full bg-gradient-to-br from-cafferra-gold/12 via-cafferra-sage/6 to-transparent blur-3xl opacity-75 animate-pulse duration-10000" />
-      <div className="absolute top-1/4 -right-28 w-[45rem] h-[45rem] rounded-full bg-gradient-to-bl from-cafferra-sage/14 via-cafferra-forest/6 to-transparent blur-3xl opacity-65 animate-ambient-drift-2" />
-      <div className="absolute bottom-10 -left-28 w-[40rem] h-[40rem] rounded-full bg-gradient-to-tr from-cafferra-gold/10 via-cafferra-cream-warm to-transparent blur-3xl opacity-60 animate-ambient-drift-1" />
+      {/* Ambient color blooms */}
+      <div className="absolute -top-32 -left-20 w-[42rem] h-[42rem] rounded-full bg-gradient-to-br from-cafferra-gold/15 via-cafferra-teal/8 to-transparent blur-3xl opacity-70 animate-pulse duration-10000" />
+      <div className="absolute top-1/3 -right-28 w-[45rem] h-[45rem] rounded-full bg-gradient-to-bl from-cafferra-teal/12 via-cafferra-teal-dark/6 to-transparent blur-3xl opacity-60 animate-ambient-drift-2" />
+      <div className="absolute bottom-10 -left-28 w-[40rem] h-[40rem] rounded-full bg-gradient-to-tr from-cafferra-gold/12 via-cafferra-cream-warm to-transparent blur-3xl opacity-60 animate-ambient-drift-1" />
+
+      {/* Solid Cream Brand Watermark Graphic */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] max-w-[90vw] pointer-events-none opacity-[0.035] select-none">
+        <img 
+          src="/brand/logo-primary.png" 
+          alt="" 
+          className="w-full h-auto filter grayscale contrast-200"
+          width="720"
+          height="350"
+        />
+      </div>
 
       <svg
         className="absolute inset-0 w-full h-full"
@@ -18,30 +30,30 @@ export default function AmbientBackground() {
       >
         <defs>
           <linearGradient id="abstract-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#354C38" stopOpacity="0.0" />
-            <stop offset="25%" stopColor="#6E8755" stopOpacity="0.18" />
-            <stop offset="60%" stopColor="#EBC869" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#354C38" stopOpacity="0.0" />
+            <stop offset="0%" stopColor="#00474E" stopOpacity="0.0" />
+            <stop offset="25%" stopColor="#026E81" stopOpacity="0.18" />
+            <stop offset="60%" stopColor="#FFDF5D" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#00474E" stopOpacity="0.0" />
           </linearGradient>
 
           <linearGradient id="abstract-grad-2" x1="100%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#EBC869" stopOpacity="0.0" />
-            <stop offset="35%" stopColor="#354C38" stopOpacity="0.16" />
-            <stop offset="70%" stopColor="#6E8755" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="#EBC869" stopOpacity="0.0" />
+            <stop offset="0%" stopColor="#FFDF5D" stopOpacity="0.0" />
+            <stop offset="35%" stopColor="#00474E" stopOpacity="0.16" />
+            <stop offset="70%" stopColor="#026E81" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#FFDF5D" stopOpacity="0.0" />
           </linearGradient>
 
           <linearGradient id="abstract-grad-3" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#6E8755" stopOpacity="0.0" />
-            <stop offset="50%" stopColor="#354C38" stopOpacity="0.14" />
-            <stop offset="100%" stopColor="#EBC869" stopOpacity="0.0" />
+            <stop offset="0%" stopColor="#026E81" stopOpacity="0.0" />
+            <stop offset="50%" stopColor="#00474E" stopOpacity="0.14" />
+            <stop offset="100%" stopColor="#FFDF5D" stopOpacity="0.0" />
           </linearGradient>
 
           <radialGradient id="abstract-radial-orbit" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#EBC869" stopOpacity="0.0" />
-            <stop offset="60%" stopColor="#6E8755" stopOpacity="0.14" />
-            <stop offset="85%" stopColor="#354C38" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="#354C38" stopOpacity="0.0" />
+            <stop offset="0%" stopColor="#FFDF5D" stopOpacity="0.0" />
+            <stop offset="60%" stopColor="#026E81" stopOpacity="0.14" />
+            <stop offset="85%" stopColor="#00474E" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#00474E" stopOpacity="0.0" />
           </radialGradient>
         </defs>
 
@@ -66,13 +78,6 @@ export default function AmbientBackground() {
             strokeWidth="1"
             strokeOpacity="0.6"
           />
-          <path
-            d="M -40,315 C 240,215 400,455 680,325 C 960,195 1180,445 1600,295"
-            fill="none"
-            stroke="url(#abstract-grad-1)"
-            strokeWidth="0.75"
-            strokeOpacity="0.4"
-          />
         </g>
 
         <g transform="translate(1180, 240)">
@@ -91,7 +96,7 @@ export default function AmbientBackground() {
               cy="0"
               r="210"
               fill="none"
-              stroke="#6E8755"
+              stroke="#026E81"
               strokeWidth="1"
               strokeOpacity="0.14"
             />
@@ -100,9 +105,9 @@ export default function AmbientBackground() {
               cy="0"
               r="140"
               fill="none"
-              stroke="#EBC869"
+              stroke="#FFDF5D"
               strokeWidth="1.25"
-              strokeOpacity="0.18"
+              strokeOpacity="0.22"
               strokeDasharray="16 10"
             />
             <circle
@@ -110,7 +115,7 @@ export default function AmbientBackground() {
               cy="0"
               r="70"
               fill="none"
-              stroke="#354C38"
+              stroke="#00474E"
               strokeWidth="0.75"
               strokeOpacity="0.15"
             />
@@ -131,13 +136,6 @@ export default function AmbientBackground() {
             strokeWidth="1.2"
             strokeDasharray="12 8"
           />
-          <path
-            d="M -80,720 C 200,540 460,880 800,660 C 1120,450 1320,780 1620,590"
-            fill="none"
-            stroke="url(#abstract-grad-2)"
-            strokeWidth="0.8"
-            strokeOpacity="0.5"
-          />
         </g>
 
         <g className="animate-ambient-drift-2 opacity-65">
@@ -154,13 +152,6 @@ export default function AmbientBackground() {
             strokeWidth="1.2"
             strokeDasharray="14 10"
           />
-          <path
-            d="M -40,920 C 300,810 560,1050 900,880 C 1220,720 1400,980 1600,840"
-            fill="none"
-            stroke="url(#abstract-grad-3)"
-            strokeWidth="0.8"
-            strokeOpacity="0.4"
-          />
         </g>
 
         <g transform="translate(160, 780)">
@@ -171,7 +162,7 @@ export default function AmbientBackground() {
               rx="220"
               ry="180"
               fill="none"
-              stroke="#6E8755"
+              stroke="#026E81"
               strokeWidth="1"
               strokeOpacity="0.15"
               strokeDasharray="8 12"
@@ -182,20 +173,20 @@ export default function AmbientBackground() {
               rx="150"
               ry="120"
               fill="none"
-              stroke="#EBC869"
+              stroke="#FFDF5D"
               strokeWidth="0.75"
-              strokeOpacity="0.18"
+              strokeOpacity="0.22"
             />
           </g>
         </g>
 
         <g className="animate-ambient-steam opacity-60">
-          <circle cx="240" cy="220" r="3" fill="#EBC869" fillOpacity="0.35" />
-          <circle cx="280" cy="190" r="1.5" fill="#354C38" fillOpacity="0.25" />
-          <circle cx="680" cy="340" r="2.5" fill="#6E8755" fillOpacity="0.3" />
-          <circle cx="720" cy="370" r="1.5" fill="#EBC869" fillOpacity="0.35" />
-          <circle cx="1140" cy="620" r="2" fill="#354C38" fillOpacity="0.25" />
-          <circle cx="1260" cy="580" r="3.5" fill="#EBC869" fillOpacity="0.3" />
+          <circle cx="240" cy="220" r="3" fill="#FFDF5D" fillOpacity="0.4" />
+          <circle cx="280" cy="190" r="1.5" fill="#00474E" fillOpacity="0.25" />
+          <circle cx="680" cy="340" r="2.5" fill="#026E81" fillOpacity="0.3" />
+          <circle cx="720" cy="370" r="1.5" fill="#FFDF5D" fillOpacity="0.4" />
+          <circle cx="1140" cy="620" r="2" fill="#00474E" fillOpacity="0.25" />
+          <circle cx="1260" cy="580" r="3.5" fill="#FFDF5D" fillOpacity="0.35" />
         </g>
       </svg>
     </div>

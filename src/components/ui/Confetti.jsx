@@ -1,7 +1,7 @@
 import confetti from 'canvas-confetti';
 
 export function fireCafferraConfetti() {
-  const brandColors = ['#6E8755', '#354C38', '#EBC869', '#F5EED7'];
+  const brandColors = ['#026E81', '#00474E', '#FFDF5D', '#F1F6DE'];
 
   // Left burst
   confetti({
